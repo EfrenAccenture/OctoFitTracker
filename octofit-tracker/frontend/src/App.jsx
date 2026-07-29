@@ -1,5 +1,11 @@
-import { Link, Route, Routes } from 'react-router-dom'
-import './App.css'
+import { Link, NavLink, Route, Routes } from 'react-router-dom';
+import Activities from './components/Activities.jsx';
+import Leaderboard from './components/Leaderboard.jsx';
+import Teams from './components/Teams.jsx';
+import Users from './components/Users.jsx';
+import Workouts from './components/Workouts.jsx';
+import { getApiBaseUrl } from './utils/api.js';
+import './App.css';
 
 function HomePage() {
   return (
@@ -10,13 +16,16 @@ function HomePage() {
           <p className="lead text-muted mb-4">
             Monitor activity, manage teams, and stay motivated with a modern fitness dashboard.
           </p>
-          <div className="d-flex gap-3">
+          <div className="d-flex flex-wrap gap-3">
             <Link className="btn btn-primary btn-lg" to="/dashboard">
               Open dashboard
             </Link>
-            <a className="btn btn-outline-secondary btn-lg" href="http://localhost:8000/api/health">
+            <a className="btn btn-outline-secondary btn-lg" href={`${getApiBaseUrl()}/api/health`}>
               Check API health
             </a>
+          </div>
+          <div className="alert alert-info mt-4" role="alert">
+            Define <strong>VITE_CODESPACE_NAME</strong> in <strong>.env.local</strong> for Codespaces URLs. If it is not set, the app falls back to localhost.
           </div>
         </div>
         <div className="col-lg-5">
@@ -33,7 +42,7 @@ function HomePage() {
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 function DashboardPage() {
@@ -48,34 +57,25 @@ function DashboardPage() {
           Back home
         </Link>
       </div>
-      <div className="row g-4">
-        <div className="col-md-4">
-          <div className="card h-100 shadow-sm border-0">
-            <div className="card-body">
-              <h2 className="h5">Weekly goal</h2>
-              <p className="text-muted mb-0">Stay consistent and reach your target.</p>
-            </div>
-          </div>
-        </div>
-        <div className="col-md-4">
-          <div className="card h-100 shadow-sm border-0">
-            <div className="card-body">
-              <h2 className="h5">Team activity</h2>
-              <p className="text-muted mb-0">Compare streaks and celebrate wins.</p>
-            </div>
-          </div>
-        </div>
-        <div className="col-md-4">
-          <div className="card h-100 shadow-sm border-0">
-            <div className="card-body">
-              <h2 className="h5">Leaderboard</h2>
-              <p className="text-muted mb-0">See who is leading the pack.</p>
-            </div>
-          </div>
-        </div>
-      </div>
+
+      <nav className="nav nav-pills flex-wrap gap-2 mb-4">
+        <NavLink className="nav-link" to="/dashboard/users">Users</NavLink>
+        <NavLink className="nav-link" to="/dashboard/teams">Teams</NavLink>
+        <NavLink className="nav-link" to="/dashboard/activities">Activities</NavLink>
+        <NavLink className="nav-link" to="/dashboard/leaderboard">Leaderboard</NavLink>
+        <NavLink className="nav-link" to="/dashboard/workouts">Workouts</NavLink>
+      </nav>
+
+      <Routes>
+        <Route path="/dashboard" element={<Users />} />
+        <Route path="/dashboard/users" element={<Users />} />
+        <Route path="/dashboard/teams" element={<Teams />} />
+        <Route path="/dashboard/activities" element={<Activities />} />
+        <Route path="/dashboard/leaderboard" element={<Leaderboard />} />
+        <Route path="/dashboard/workouts" element={<Workouts />} />
+      </Routes>
     </div>
-  )
+  );
 }
 
 function App() {
@@ -83,10 +83,10 @@ function App() {
     <div className="app-shell">
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/dashboard/*" element={<DashboardPage />} />
       </Routes>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
