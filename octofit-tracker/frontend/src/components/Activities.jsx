@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { getApiBaseUrl } from '../utils/api.js';
 
 function Activities() {
+  // Codespaces API endpoint format: https://<codespace>-8000.app.github.dev/api/activities
   const [activities, setActivities] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { getApiBaseUrl } from '../utils/api.js';
 
 function Teams() {
+  // Codespaces API endpoint format: https://<codespace>-8000.app.github.dev/api/teams
   const [teams, setTeams] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
